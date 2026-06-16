@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow · To-Do List</title>
+    <!-- Font Awesome for professional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <div class="header-content">
+                <h1>
+                    <i class="fas fa-tasks" style="color: #4a90d9;"></i>
+                    TaskFlow
+                    <span id="taskCounter">0</span>
+                </h1>
+                <p class="subtitle">Organize your day, effortlessly</p>
+            </div>
+        </header>
+
+        <!-- Add task section -->
+        <div class="input-section">
+            <div class="input-wrapper">
+                <i class="fas fa-plus-circle input-icon"></i>
+                <input type="text" id="taskInput" placeholder="What needs to be done?" autocomplete="off" />
+                <button id="addTaskBtn">
+                    <i class="fas fa-plus"></i>
+                    <span>Add</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <i class="fas fa-hourglass-half"></i>
+                <span>Pending</span>
+                <strong id="pendingCount">0</strong>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Done</span>
+                <strong id="doneCount">0</strong>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <i class="fas fa-list"></i>
+                <span>Total</span>
+                <strong id="totalCount">0</strong>
+            </div>
+        </div>
+
+        <!-- Task list -->
+        <ul class="task-list" id="taskList">
+            <li class="empty-state">
+                <i class="fas fa-inbox" style="font-size: 2.5rem; opacity: 0.3;"></i>
+                <p>No tasks yet. Add one above!</p>
+            </li>
+        </ul>
+
+        <footer>
+            <p><i class="fas fa-database"></i> Auto-saved in your browser</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

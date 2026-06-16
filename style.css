@@ -1,0 +1,503 @@
+/* ----- reset & base ----- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: #f0f4f8;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    line-height: 1.6;
+}
+
+/* ----- app container ----- */
+.app-container {
+    max-width: 720px;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 2rem 2rem 1.8rem;
+    box-shadow: 0 20px 60px rgba(0, 20, 40, 0.08), 0 8px 24px rgba(0, 0, 0, 0.04);
+    transition: all 0.2s;
+}
+
+/* ----- header ----- */
+header {
+    margin-bottom: 2rem;
+}
+
+.header-content h1 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 700;
+    font-size: 2rem;
+    color: #1a2938;
+    letter-spacing: -0.02em;
+}
+
+.header-content h1 i {
+    font-size: 1.8rem;
+}
+
+.header-content h1 span {
+    background: #4a90d9;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.1rem 0.9rem;
+    border-radius: 40px;
+    margin-left: auto;
+    min-width: 2rem;
+    text-align: center;
+}
+
+.subtitle {
+    color: #6b7f8f;
+    font-size: 0.95rem;
+    margin-top: 0.1rem;
+    padding-left: 2.7rem;
+    letter-spacing: 0.2px;
+}
+
+/* ----- input section ----- */
+.input-section {
+    margin-bottom: 1.8rem;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    background: #f7fafc;
+    border-radius: 60px;
+    padding: 0.3rem 0.3rem 0.3rem 1.2rem;
+    border: 2px solid #e2e8f0;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.input-wrapper:focus-within {
+    border-color: #4a90d9;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(74, 144, 217, 0.12);
+}
+
+.input-icon {
+    color: #94a8b8;
+    font-size: 1.1rem;
+    margin-right: 0.5rem;
+}
+
+.input-wrapper input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 0.9rem 0.2rem;
+    font-size: 1rem;
+    color: #1a2938;
+    outline: none;
+    font-weight: 450;
+    min-width: 0;
+}
+
+.input-wrapper input::placeholder {
+    color: #a0b6c7;
+    font-weight: 400;
+}
+
+.input-wrapper button {
+    background: #4a90d9;
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 0.7rem 1.8rem;
+    border-radius: 60px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 12px rgba(74, 144, 217, 0.25);
+}
+
+.input-wrapper button:hover {
+    background: #3a7bc8;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(74, 144, 217, 0.3);
+}
+
+.input-wrapper button:active {
+    transform: scale(0.97);
+}
+
+.input-wrapper button i {
+    font-size: 0.9rem;
+}
+
+/* ----- stats bar ----- */
+.stats-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: #f7fafc;
+    border-radius: 60px;
+    padding: 0.5rem 0.8rem;
+    margin-bottom: 2rem;
+    border: 1px solid #edf2f7;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: #3d566b;
+    padding: 0.2rem 0.6rem;
+}
+
+.stat-item i {
+    font-size: 1rem;
+    color: #6b8ba0;
+    width: 1.2rem;
+    text-align: center;
+}
+
+.stat-item strong {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1a2938;
+    min-width: 1.4rem;
+    text-align: center;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 1.8rem;
+    background: #dce4ec;
+}
+
+/* ----- task list ----- */
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-height: 120px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: #8aa2b5;
+    background: #f9fbfd;
+    border-radius: 60px;
+    border: 2px dashed #dce4ec;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.empty-state p {
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+/* ----- task item ----- */
+.task-item {
+    background: #f9fbfd;
+    border-radius: 60px;
+    padding: 0.4rem 0.4rem 0.4rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid #edf2f7;
+    transition: all 0.15s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.task-item:hover {
+    background: #ffffff;
+    border-color: #dce4ec;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.task-item .task-text {
+    flex: 1;
+    font-size: 0.98rem;
+    padding: 0.6rem 0.2rem;
+    color: #1a2938;
+    font-weight: 450;
+    word-break: break-word;
+    min-width: 0;
+    transition: all 0.2s;
+}
+
+.task-item .task-text.done-text {
+    text-decoration: line-through;
+    color: #8aa2b5;
+}
+
+.task-item .task-text.editing {
+    background: white;
+    border-radius: 60px;
+    padding: 0.3rem 1rem;
+    margin: 0 -0.2rem;
+    box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.04);
+    border: 1px solid #dce4ec;
+    outline: none;
+}
+
+.task-item .task-actions {
+    display: flex;
+    gap: 0.15rem;
+    flex-shrink: 0;
+}
+
+.task-item button {
+    background: transparent;
+    border: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 40px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+    color: #4e6d84;
+}
+
+.task-item button:hover {
+    background: rgba(0, 0, 0, 0.04);
+    transform: scale(1.04);
+}
+
+/* specific button styles */
+.task-item .toggle-btn {
+    font-size: 1.1rem;
+    color: #6b8ba0;
+}
+.task-item .toggle-btn:hover {
+    color: #4a90d9;
+    background: rgba(74, 144, 217, 0.08);
+}
+.task-item .toggle-btn.done-toggle {
+    color: #3ba374;
+}
+.task-item .toggle-btn.done-toggle:hover {
+    background: rgba(59, 163, 116, 0.1);
+}
+
+.task-item .edit-btn {
+    color: #5a7b94;
+}
+.task-item .edit-btn:hover {
+    color: #4a90d9;
+    background: rgba(74, 144, 217, 0.08);
+}
+
+.task-item .delete-btn {
+    color: #b04a5a;
+}
+.task-item .delete-btn:hover {
+    color: #d14a5a;
+    background: rgba(209, 74, 90, 0.08);
+}
+
+.task-item .save-btn {
+    color: #3ba374;
+    font-weight: 600;
+    background: rgba(59, 163, 116, 0.06);
+}
+.task-item .save-btn:hover {
+    background: rgba(59, 163, 116, 0.14);
+    color: #2d8a62;
+}
+
+.task-item .cancel-btn {
+    color: #8a9aa8;
+}
+.task-item .cancel-btn:hover {
+    background: rgba(0, 0, 0, 0.04);
+    color: #5a6a78;
+}
+
+/* ----- footer ----- */
+footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #9ab0c0;
+    border-top: 1px solid #edf2f7;
+    padding-top: 1.4rem;
+}
+
+footer i {
+    margin-right: 0.4rem;
+    font-size: 0.75rem;
+}
+
+/* ----- responsive ----- */
+@media (max-width: 600px) {
+    body {
+        padding: 1rem;
+    }
+    .app-container {
+        padding: 1.5rem 1.2rem 1.5rem;
+        border-radius: 20px;
+    }
+    .header-content h1 {
+        font-size: 1.6rem;
+        gap: 0.5rem;
+    }
+    .header-content h1 span {
+        font-size: 0.85rem;
+        padding: 0.05rem 0.7rem;
+        min-width: 1.6rem;
+    }
+    .subtitle {
+        font-size: 0.85rem;
+        padding-left: 2.2rem;
+    }
+    .input-wrapper {
+        padding: 0.2rem 0.2rem 0.2rem 1rem;
+        flex-wrap: nowrap;
+    }
+    .input-wrapper input {
+        padding: 0.7rem 0.1rem;
+        font-size: 0.95rem;
+    }
+    .input-wrapper button {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.85rem;
+        gap: 0.3rem;
+    }
+    .input-wrapper button span {
+        display: inline;
+    }
+    .stats-bar {
+        padding: 0.4rem 0.4rem;
+        gap: 0.1rem;
+        border-radius: 40px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+    .stat-item {
+        font-size: 0.8rem;
+        gap: 0.3rem;
+        padding: 0.1rem 0.4rem;
+        white-space: nowrap;
+    }
+    .stat-item i {
+        font-size: 0.85rem;
+        width: 1rem;
+    }
+    .stat-item strong {
+        font-size: 0.95rem;
+        min-width: 1.2rem;
+    }
+    .stat-divider {
+        height: 1.4rem;
+    }
+    .task-item {
+        padding: 0.3rem 0.3rem 0.3rem 1rem;
+        border-radius: 40px;
+        gap: 0.3rem;
+    }
+    .task-item .task-text {
+        font-size: 0.92rem;
+        padding: 0.4rem 0.1rem;
+    }
+    .task-item button {
+        width: 2.2rem;
+        height: 2.2rem;
+        font-size: 0.85rem;
+    }
+    .task-item .task-actions {
+        gap: 0.05rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .app-container {
+        padding: 1rem 0.8rem;
+    }
+    .header-content h1 {
+        font-size: 1.4rem;
+    }
+    .input-wrapper {
+        padding: 0.1rem 0.1rem 0.1rem 0.8rem;
+        border-radius: 40px;
+    }
+    .input-wrapper input {
+        font-size: 0.88rem;
+        padding: 0.6rem 0.1rem;
+    }
+    .input-wrapper button {
+        padding: 0.5rem 0.9rem;
+        font-size: 0.8rem;
+        gap: 0.2rem;
+        border-radius: 40px;
+    }
+    .input-wrapper button span {
+        display: inline;
+    }
+    .stats-bar {
+        gap: 0.1rem;
+        padding: 0.3rem 0.2rem;
+    }
+    .stat-item {
+        font-size: 0.7rem;
+        gap: 0.2rem;
+        padding: 0.1rem 0.25rem;
+    }
+    .stat-item i {
+        font-size: 0.75rem;
+        width: 0.9rem;
+    }
+    .stat-item strong {
+        font-size: 0.85rem;
+        min-width: 1rem;
+    }
+    .task-item {
+        padding: 0.2rem 0.2rem 0.2rem 0.8rem;
+        border-radius: 30px;
+    }
+    .task-item .task-text {
+        font-size: 0.85rem;
+        padding: 0.3rem 0.1rem;
+    }
+    .task-item button {
+        width: 2rem;
+        height: 2rem;
+        font-size: 0.75rem;
+    }
+    .empty-state {
+        padding: 1.8rem 0.8rem;
+        font-size: 0.9rem;
+    }
+    footer {
+        font-size: 0.7rem;
+        padding-top: 1rem;
+        margin-top: 1.5rem;
+    }
+}
